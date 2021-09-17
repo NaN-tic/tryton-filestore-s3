@@ -47,8 +47,10 @@ def get_client():
     access_key = config.get('database', 'access_key', default='')
     secret_key = config.get('database', 'secret_key', default='')
     bucket = config.get('database', 'bucket')
+    endpoint = config.get('database', 'endpoint', default=None)
     client = boto3.client('s3',
         aws_access_key_id     = access_key,
         aws_secret_access_key = secret_key,
+        endpoint_url=endpoint,
         )
     return client, bucket
