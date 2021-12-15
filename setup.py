@@ -38,5 +38,4 @@ setup(name='tryton-filestore-s3',
         'boto3',
         'trytond >= 5.4, < 5.5',
         ],
-    use_2to3=True,
     )
