@@ -43,6 +43,8 @@ class FileStoreS3(FileStore):
     def list(self, prefix=''):
         # This method is not part of FileStore API
         s3, bucket = get_client()
+        if prefix:
+            prefix += '/'
         response = s3.list_objects(Bucket=bucket, Prefix=prefix)
         for obj in response['Contents']:
             yield obj['Key']
