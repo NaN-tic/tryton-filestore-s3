@@ -44,7 +44,8 @@ class FileStoreS3(FileStore):
         # This method is not part of FileStore API
         s3, bucket = get_client()
         response = s3.list_objects(Bucket=bucket, Prefix=prefix)
-        return [obj['Key'] for obj in response['Contents']]
+        for obj in response['Contents']:
+            yield obj['Key']
 
     def delete(self, id, prefix=''):
         # This method is not part of FileStore API
