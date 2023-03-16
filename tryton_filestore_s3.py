@@ -40,6 +40,19 @@ class FileStoreS3(FileStore):
     def setmany(self, data, prefix=''):
         return [self.set(d, prefix) for d in data]
 
+    def list(self, prefix=''):
+        # This method is not part of FileStore API
+        s3, bucket = get_client()
+        response = s3.list_objects(Bucket=bucket, Prefix=prefix)
+        return [obj['Key'] for obj in response['Contents']]
+
+    def delete(self, id, prefix=''):
+        # This method is not part of FileStore API
+        s3, bucket = get_client()
+        key = name(id, prefix)
+        s3.delete_object(Bucket=bucket, Key=key)
+
+
 def name(id, prefix=''):
     return '/'.join(filter(None, [prefix, id]))
 
