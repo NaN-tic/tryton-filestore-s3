@@ -55,6 +55,16 @@ class FileStoreS3(FileStore):
         key = name(id, prefix)
         s3.delete_object(Bucket=bucket, Key=key)
 
+    def set_with_id(self, id, data, prefix=''):
+        # This method is not part of FileStore API
+        s3, bucket = get_client()
+        key = name(id, prefix)
+        storage_class = config.get('database', 'storage_class',
+            default='STANDARD_IA')
+        s3.put_object(Bucket=bucket, Key=key, Body=data,
+            StorageClass=storage_class)
+        return id
+
 
 def name(id, prefix=''):
     return '/'.join(filter(None, [prefix, id]))
