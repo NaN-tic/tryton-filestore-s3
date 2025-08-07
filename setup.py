@@ -36,6 +36,5 @@ setup(name='tryton-filestore-s3',
     license='GPL-3',
     install_requires=[
         'boto3',
-        'trytond > 4.2',
         ],
     )
